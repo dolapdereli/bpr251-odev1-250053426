@@ -1,0 +1,24 @@
+package com.sameterengurpinar.kitapligim
+
+import android.graphics.Color
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.sameterengurpinar.kitapligim.databinding.SatirKitapBinding
+
+class KitapAdapter(private var kitaplar: List<Kitap>, private val tikla: (Kitap) -> Unit) : RecyclerView.Adapter<KitapAdapter.KitapTutucu>() {
+    class KitapTutucu(val binding: SatirKitapBinding) : RecyclerView.ViewHolder(binding.root)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = KitapTutucu(SatirKitapBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+    override fun getItemCount() = kitaplar.size
+    override fun onBindViewHolder(holder: KitapTutucu, position: Int) {
+        val kitap = kitaplar[position]
+        with(holder.binding) {
+            txtAd.text = kitap.ad; txtYazar.text = kitap.yazar
+            val yuzde = kitap.okunanSayfa * 100 / kitap.sayfaSayisi
+            txtDurum.text = when { yuzde == 0 -> "Henüz başlanmadı"; yuzde == 100 -> "✓ Okundu  ·  ${kitap.puan ?: 0} ★"; else -> "${kitap.okunanSayfa}/${kitap.sayfaSayisi} sayfa (%$yuzde)" }
+            root.setBackgroundColor(if (kitap.okunduMu()) Color.rgb(229,244,237) else Color.WHITE)
+            root.setOnClickListener { tikla(kitap) }
+        }
+    }
+    fun guncelle(liste: List<Kitap>) { kitaplar = liste; notifyDataSetChanged() }
+}
