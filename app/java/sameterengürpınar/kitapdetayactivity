@@ -1,0 +1,28 @@
+package com.sameterengurpinar.kitapligim
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.sameterengurpinar.kitapligim.databinding.ActivityKitapDetayBinding
+
+class KitapDetayActivity : AppCompatActivity() {
+    companion object { const val EXTRA_ID = "kitap_id" }
+    private lateinit var binding: ActivityKitapDetayBinding
+    private var kitap: Kitap? = null
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); binding = ActivityKitapDetayBinding.inflate(layoutInflater); setContentView(binding.root)
+        kitap = KitapDeposu.bul(intent.getIntExtra(EXTRA_ID, -1)); val secilen = kitap
+        if (secilen == null) { Toast.makeText(this, R.string.kitap_bulunamadi, Toast.LENGTH_SHORT).show(); finish(); return }
+        binding.txtAd.text = secilen.ad; binding.txtYazarTur.text = getString(R.string.yazar_tur, secilen.yazar, secilen.tur, secilen.sayfaSayisi); binding.edtOkunan.setText(secilen.okunanSayfa.toString()); binding.grpPuan.check(if(secilen.puan == null) -1 else listOf(binding.puan1,binding.puan2,binding.puan3,binding.puan4,binding.puan5)[(secilen.puan ?: 1)-1].id)
+        fun durum(){val yuzde=secilen.okunanSayfa*100/secilen.sayfaSayisi;binding.txtMesaj.text=when(yuzde){0->getString(R.string.durum_0);100->getString(R.string.durum_100);in 1..49->getString(R.string.durum_az);else->getString(R.string.durum_yari)};binding.txtSayfaDurum.text=getString(R.string.sayfa_durum,secilen.okunanSayfa,secilen.sayfaSayisi,yuzde); listOf(binding.puan1,binding.puan2,binding.puan3,binding.puan4,binding.puan5).forEach{it.isEnabled=secilen.okunduMu()} }
+        fun sonuc(){setResult(RESULT_OK,Intent().putExtra(EXTRA_ID,secilen.id))}
+        durum(); binding.btnGuncelle.setOnClickListener { val sayfa=binding.edtOkunan.text.toString().toIntOrNull(); if(sayfa==null||sayfa !in 0..secilen.sayfaSayisi){binding.edtOkunan.error=getString(R.string.sayfa_hata)} else {secilen.okunanSayfa=sayfa;if(!secilen.okunduMu())secilen.puan=null;durum();sonuc()} }
+        binding.grpPuan.setOnCheckedChangeListener { _, checked -> if(secilen.okunduMu()&&checked!=-1){secilen.puan=listOf(binding.puan1,binding.puan2,binding.puan3,binding.puan4,binding.puan5).indexOfFirst{it.id==checked}+1;sonuc()} }
+        binding.btnSil.setOnClickListener{KitapDeposu.sil(secilen.id);sonuc();finish()}
+        binding.btnPaylas.setOnClickListener{try{startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,getString(R.string.paylas,secilen.ad,secilen.yazar)),getString(R.string.paylas_baslik)))}catch(_:ActivityNotFoundException){Toast.makeText(this,R.string.uygulama_yok,Toast.LENGTH_SHORT).show()}}
+        binding.btnAra.setOnClickListener{try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/search?q="+Uri.encode(secilen.ad))))}catch(_:ActivityNotFoundException){Toast.makeText(this,R.string.uygulama_yok,Toast.LENGTH_SHORT).show()}}
+    }
+    override fun onStart(){super.onStart();android.util.Log.d("YasamDongusu","onStart")};override fun onResume(){super.onResume();android.util.Log.d("YasamDongusu","onResume")};override fun onPause(){android.util.Log.d("YasamDongusu","onPause");super.onPause()};override fun onStop(){android.util.Log.d("YasamDongusu","onStop");super.onStop()};override fun onDestroy(){android.util.Log.d("YasamDongusu","onDestroy");super.onDestroy()}
+}
