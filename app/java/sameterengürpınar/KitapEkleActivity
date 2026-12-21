@@ -1,0 +1,16 @@
+package com.sameterengurpinar.kitapligim
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.sameterengurpinar.kitapligim.databinding.ActivityKitapEkleBinding
+
+class KitapEkleActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityKitapEkleBinding
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); binding=ActivityKitapEkleBinding.inflate(layoutInflater);setContentView(binding.root)
+        binding.btnKaydet.setOnClickListener { val ad=binding.edtAd.text.toString().trim();val yazar=binding.edtYazar.text.toString().trim();val sayfa=binding.edtSayfa.text.toString().toIntOrNull();var hatali=false
+            if(ad.isEmpty()){binding.edtAd.error=getString(R.string.zorunlu);hatali=true};if(yazar.isEmpty()){binding.edtYazar.error=getString(R.string.zorunlu);hatali=true};if(sayfa==null||sayfa !in 1..5000){binding.edtSayfa.error=getString(R.string.sayfa_ekle_hata);hatali=true};if(hatali)return@setOnClickListener
+            val tur=when(binding.grpTur.checkedRadioButtonId){binding.turBilimKurgu.id->"Bilim Kurgu";binding.turTarih.id->"Tarih";binding.turBilim.id->"Bilim";else->"Roman"};val yeni=KitapDeposu.ekle(ad,yazar,tur,sayfa ?: 1);setResult(RESULT_OK,Intent().putExtra(KitapDetayActivity.EXTRA_ID,yeni.id));finish()
+        }
+    }
+}
