@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Kitaplığım</string>
+    <string name="kitapligim">Kitaplığım</string><string name="kitap_ekle">+ Kitap ekle</string><string name="yeni_kitap">Yeni kitap</string><string name="kaydet">Kaydet</string>
+    <string name="ozet">%1$d kitap · %2$d okundu · %3$d sayfa okundu</string><string name="kitap_yok">Bu seçimde kitap yok.</string>
+    <string name="kitap_bulunamadi">Kitap bulunamadı.</string><string name="yazar_tur">%1$s · %2$s · %3$d sayfa</string><string name="sayfa_durum">%1$d / %2$d sayfa (%3$d%%)</string>
+    <string name="durum_0">Başlamaya ne dersin?</string><string name="durum_az">Güzel gidiyor</string><string name="durum_yari">Yarıyı geçtin</string><string name="durum_100">Tebrikler, bitirdin!</string>
+    <string name="sayfa_hata">0 ile toplam sayfa arasında bir sayı girin.</string><string name="zorunlu">Bu alan boş olamaz.</string><string name="sayfa_ekle_hata">1 ile 5000 arasında tam sayı girin.</string>
+    <string name="paylas">%1$s kitabını %2$s yazardan öneriyorum.</string><string name="paylas_baslik">Kitap önerisi</string><string name="uygulama_yok">Uygun uygulama bulunamadı.</string>
+</resources>
